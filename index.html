@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Srushti More — Animation &amp; 3D Artist</title>
+<meta name="description" content="Srushti More is an Animation and 3D student exploring visual storytelling through environments, modeling, texturing, animation and cinematic design." />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          cream: '#f7f4ed',
+          charcoal: '#1c1c1c',
+          offwhite: '#fcfbf8',
+          muted: '#5f5f5d',
+          hairline: '#eceae4',
+        },
+        fontFamily: {
+          sans: ['Camera Plain Variable', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        },
+        borderRadius: {
+          img: '12px',
+          btn: '6px',
+        },
+        maxWidth: {
+          content: '1200px',
+          reading: '740px',
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  :root{
+    --cream:#f7f4ed;
+    --charcoal:#1c1c1c;
+    --offwhite:#fcfbf8;
+    --muted:#5f5f5d;
+    --hairline:#eceae4;
+    --interactive-border:rgba(28,28,28,0.4);
+    --subtle-surface:rgba(28,28,28,0.03);
+    --hover-bg:rgba(28,28,28,0.04);
+    --focus-ring:rgba(59,130,246,0.5);
+  }
+  *{ scroll-behavior:smooth; }
+  html,body{ background:var(--cream); color:var(--charcoal); }
+  body{ font-family:'Camera Plain Variable', ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+
+  .btn-primary{
+    background:var(--charcoal); color:var(--offwhite);
+    padding:8px 18px; border-radius:6px; font-size:16px; font-weight:400;
+    box-shadow: rgba(255,255,255,0.2) 0px 0.5px 0px 0px inset, rgba(0,0,0,0.2) 0px 0px 0px 0.5px inset, rgba(0,0,0,0.05) 0px 1px 2px 0px;
+    transition: transform .25s ease, opacity .25s ease, filter .25s ease;
+    display:inline-flex; align-items:center; gap:8px; white-space:nowrap;
+  }
+  .btn-primary:hover{ filter:brightness(1.12); transform:translateY(-1px); }
+  .btn-primary:active{ opacity:.8; transform:translateY(0); }
+  .btn-primary:focus-visible{ outline:none; box-shadow: rgba(0,0,0,0.1) 0px 4px 12px, 0 0 0 3px var(--focus-ring); }
+
+  .btn-outline{
+    background:transparent; color:var(--charcoal);
+    border:1px solid var(--interactive-border);
+    padding:8px 18px; border-radius:6px; font-size:16px; font-weight:400;
+    transition: background .25s ease, border-color .25s ease;
+    display:inline-flex; align-items:center; gap:8px; white-space:nowrap;
+  }
+  .btn-outline:hover{ background:var(--hover-bg); border-color:var(--charcoal); }
+  .btn-outline:focus-visible{ outline:none; box-shadow: 0 0 0 3px var(--focus-ring); }
+
+  .hairline{ border-color:var(--hairline); }
+  .muted{ color:var(--muted); }
+
+  .card{
+    background:var(--cream);
+    border:1px solid var(--hairline);
+    border-radius:12px;
+    transition: border-color .3s ease;
+  }
+  .card:hover{ border-color: rgba(28,28,28,0.35); }
+  .card img{ transition: transform .5s cubic-bezier(.2,.7,.3,1); }
+  .card:hover img{ transform:scale(1.025); }
+
+  .img-frame{ border:1px solid var(--hairline); border-radius:12px; overflow:hidden; background:var(--subtle-surface); }
+
+  .type-hero{ font-size:60px; font-weight:600; line-height:1.05; letter-spacing:-1.5px; }
+  .type-alt{ font-size:60px; font-weight:480; line-height:1; }
+  .type-section{ font-size:48px; font-weight:600; letter-spacing:-1.2px; line-height:1; }
+  .type-sub{ font-size:36px; font-weight:600; letter-spacing:-0.9px; line-height:1.1; }
+  .type-card-title{ font-size:20px; font-weight:400; line-height:1.25; }
+  .type-body-lg{ font-size:18px; font-weight:400; line-height:1.38; }
+  .type-body{ font-size:16px; font-weight:400; line-height:1.5; }
+  .type-meta{ font-size:14px; font-weight:400; }
+
+  @media (max-width:1023px){
+    .type-hero{ font-size:48px; letter-spacing:-1.1px; }
+    .type-section{ font-size:40px; letter-spacing:-0.9px; }
+  }
+  @media (max-width:599px){
+    .type-hero{ font-size:36px; letter-spacing:-0.6px; }
+    .type-section{ font-size:32px; letter-spacing:-0.5px; }
+    .type-sub{ font-size:28px; letter-spacing:-0.5px; }
+  }
+
+  a.link{ text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(28,28,28,.35); }
+  a.link:hover{ text-decoration-color:var(--charcoal); }
+
+  input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible{
+    outline:none; box-shadow:0 0 0 3px var(--focus-ring);
+  }
+
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  .nav-link{ position:relative; }
+  .nav-link::after{
+    content:''; position:absolute; left:0; right:0; bottom:-4px; height:1px; background:var(--charcoal);
+    transform:scaleX(0); transform-origin:left; transition:transform .25s ease;
+  }
+  .nav-link:hover::after, .nav-link.active::after{ transform:scaleX(1); }
+
+  ::selection{ background:rgba(28,28,28,.12); }
+
+  .atmos{
+    background: radial-gradient(circle at 30% 20%, rgba(255,214,190,0.45), transparent 55%),
+                radial-gradient(circle at 75% 60%, rgba(255,196,214,0.35), transparent 55%),
+                radial-gradient(circle at 50% 90%, rgba(190,214,255,0.30), transparent 55%);
+    filter: blur(40px);
+  }
+
+  .lightbox{ position:fixed; inset:0; background:rgba(28,28,28,.92); z-index:100; display:flex; align-items:center; justify-content:center; }
+
+  #app{ min-height:60vh; }
+
+  .filter-chip{
+    font-size:14px; padding:7px 14px; border-radius:9999px; border:1px solid var(--hairline);
+    color:var(--muted); transition:all .2s ease; white-space:nowrap;
+  }
+  .filter-chip.active{ background:var(--charcoal); color:var(--offwhite); border-color:var(--charcoal); }
+  .filter-chip:hover:not(.active){ border-color:var(--interactive-border); color:var(--charcoal); }
+
+  .process-num{ font-size:14px; letter-spacing:.5px; color:var(--muted); }
+
+  video::-webkit-media-controls-panel{ background:rgba(28,28,28,.5); }
+
+  .mobile-menu{ transition: max-height .4s ease, opacity .3s ease; overflow:hidden; }
+</style>
+</head>
+<body class="bg-cream text-charcoal">
+
+<header id="site-nav" class="fixed top-0 left-0 right-0 z-50 bg-cream/95 backdrop-blur border-b hairline"></header>
+
+<main id="app" class="pt-[76px]"></main>
+
+<footer id="site-footer"></footer>
+
+<div id="lightbox-root"></div>
+
+<script>
+/* =========================================================================
+   DATA
+========================================================================= */
+const SITE = {
+  name: 'Srushti More',
+  short: 'Srushti',
+  role: 'Animation & 3D Artist',
+  email: '[Add email address]',
+  linkedin: '[Add LinkedIn URL]',
+  instagram: '[Add Instagram URL]',
+  artstation: '[Add ArtStation / Behance URL]',
+  location: '[Add city, country]',
+  resume: '/resume.pdf',
+};
+
+const NAV_ITEMS = [
+  { label: 'Home', href: '#/' },
+  { label: 'About', href: '#/about' },
+  { label: 'Work', href: '#/work' },
+  { label: 'Graduation', href: '#/graduation' },
+  { label: 'Showreel', href: '#/showreel' },
+  { label: 'Blog', href: '#/blog' },
+  { label: 'Contact', href: '#/contact' },
+];
+
+const CATEGORIES = [
+  'All',
+  'Illustration & Concept Art',
+  '3D Modeling',
+  'Digital Sculpting',
+  'Texturing',
+  'Animation',
+  'Environment Art',
+];
+
+// Placeholder art — easy to swap for real renders later.
+const ph = (seed, w = 1200, h = 800) => `https://picsum.photos/seed/${seed}/${w}/${h}`;
+
+const PROJECTS = [
+  {
+    slug: 'bhutan-temple-environment',
+    title: 'Bhutan Temple Environment',
+    category: 'Environment Art',
+    year: '2026',
+    role: 'Environment Artist',
+    software: ['Unreal Engine', 'Maya', 'Substance 3D Painter'],
+    description: 'A concept environment exploring architecture, atmosphere and cinematic composition, developed as part of an ongoing graduation project.',
+    thumbnail: ph('bhutan-temple', 1200, 1500),
+    aspect: 'portrait',
+    featured: true,
+    gallery: [ph('bhutan-a', 1400, 900), ph('bhutan-b', 1400, 900), ph('bhutan-c', 1000, 1300)],
+  },
+  {
+    slug: 'character-prop-study',
+    title: 'Character / Prop Modeling Study',
+    category: '3D Modeling',
+    year: '2025',
+    role: '3D Modeler',
+    software: ['Maya', 'ZBrush', 'Substance 3D Painter'],
+    description: 'A modeling study exploring hard-surface and organic forms, built to practice topology, UVs and material breakdown.',
+    thumbnail: ph('prop-study', 1200, 900),
+    aspect: 'landscape',
+    featured: true,
+    gallery: [ph('prop-a', 1200, 900), ph('prop-b', 1200, 900)],
+  },
+  {
+    slug: 'material-surface-study',
+    title: 'Material & Surface Study',
+    category: 'Texturing',
+    year: '2025',
+    role: 'Texture Artist',
+    software: ['Substance 3D Painter', 'Photoshop'],
+    description: 'A focused study on surface realism — base color, roughness and height maps built up across a set of props.',
+    thumbnail: ph('material-study', 1200, 1200),
+    aspect: 'square',
+    featured: true,
+    gallery: [ph('mat-a', 1200, 1200), ph('mat-b', 1200, 1200)],
+  },
+  {
+    slug: 'short-animation-sequence',
+    title: 'Short Animation Sequence',
+    category: 'Animation',
+    year: '2025',
+    role: 'Animator',
+    software: ['Maya', 'After Effects'],
+    description: 'A short character animation sequence developed to explore timing, weight and expressive motion.',
+    thumbnail: ph('anim-seq', 1400, 800),
+    aspect: 'cinematic',
+    featured: true,
+    gallery: [ph('anim-a', 1400, 800), ph('anim-b', 1400, 800)],
+  },
+  {
+    slug: 'visual-development-study',
+    title: 'Visual Development Study',
+    category: 'Illustration & Concept Art',
+    year: '2024',
+    role: 'Concept Artist',
+    software: ['Photoshop', 'Procreate'],
+    description: 'An illustration series exploring mood, color and environment storytelling through concept art.',
+    thumbnail: ph('vis-dev', 1200, 1500),
+    aspect: 'portrait',
+    featured: true,
+    gallery: [ph('vd-a', 1200, 1500), ph('vd-b', 1200, 1500)],
+  },
+  {
+    slug: 'environment-cinematic-study',
+    title: 'Environment Cinematic Study',
+    category: 'Environment Art',
+    year: '2024',
+    role: 'Environment Artist',
+    software: ['Unreal Engine', 'Maya'],
+    description: 'A cinematic environment piece built to explore lighting, atmosphere and camera composition in real time.',
+    thumbnail: ph('env-cine', 1400, 800),
+    aspect: 'cinematic',
+    featured: true,
+    gallery: [ph('ec-a', 1400, 800), ph('ec-b', 1400, 800)],
+  },
+  {
+    slug: 'digital-sculpt-studies',
+    title: 'Digital Sculpting Studies',
+    category: 'Digital Sculpting',
+    year: '2024',
+    role: '3D Sculptor',
+    software: ['ZBrush'],
+    description: 'A set of anatomy and form studies used to build sculpting fundamentals ahead of the graduation project.',
+    thumbnail: ph('sculpt-study', 1200, 900),
+    aspect: 'landscape',
+    featured: false,
+    gallery: [ph('sc-a', 1200, 900)],
+  },
+];
+
+const PROCESS_STEPS = [
+  { n: '01', title: 'Concept', text: 'Establishing the visual idea and creative intention behind the piece.' },
+  { n: '02', title: 'Reference', text: 'Gathering research and reference material to ground the design.' },
+  { n: '03', title: 'Blockout', text: 'Roughing in scale, proportion and composition.' },
+  { n: '04', title: 'Modeling', text: 'Building primary and secondary forms in 3D.' },
+  { n: '05', title: 'Sculpting', text: 'Adding detail, ornamentation and surface language.' },
+  { n: '06', title: 'UV', text: 'Preparing clean, efficient UVs for texturing.' },
+  { n: '07', title: 'Texturing', text: 'Building material maps — base color, roughness, normal and height.' },
+  { n: '08', title: 'Lighting', text: 'Establishing mood, atmosphere and visual hierarchy through light.' },
+  { n: '09', title: 'Rendering', text: 'Producing final frames and cinematic output.' },
+  { n: '10', title: 'Final', text: 'Refining and presenting the finished piece.' },
+];
+
+const BLOG_POSTS = [
+  {
+    slug: 'starting-the-bhutan-environment',
+    title: 'Starting the Bhutan Temple Environment',
+    category: 'Project Development',
+    date: 'March 2026',
+    readingTime: '5 min read',
+    excerpt: 'Notes on the earliest research and reference gathering for my graduation project — and why I chose this location.',
+    heroImage: ph('blog-1', 1200, 700),
+    content: [
+      { type: 'p', text: 'This post is the first in a series documenting the development of my graduation project — a Tibetan Buddhist temple environment inspired by Bhutanese architecture and Himalayan landscapes.' },
+      { type: 'p', text: 'I want this journal to be honest about process: what worked, what didn\u2019t, and how the environment changed shape as research and technical constraints came into contact with each other.' },
+      { type: 'quote', text: 'Research is not a box to check before the fun part starts — it is the fun part.' },
+      { type: 'p', text: 'Over the coming weeks I\u2019ll be adding verified reference material, thumbnail sketches and early blockout tests as the project develops.' },
+    ],
+    relatedProjects: ['bhutan-temple-environment'],
+  },
+  {
+    slug: 'thoughts-on-topology',
+    title: 'Thoughts on Topology, After a Semester of Getting It Wrong',
+    category: 'Learning',
+    date: 'January 2026',
+    readingTime: '4 min read',
+    excerpt: 'What a semester of modeling assignments taught me about clean topology, and why I keep rebuilding the same prop.',
+    heroImage: ph('blog-2', 1200, 700),
+    content: [
+      { type: 'p', text: 'I have rebuilt the same simple prop four times this semester, each time for a different reason: bad edge flow, uneven quads, a UV seam in the wrong place.' },
+      { type: 'p', text: 'This post collects a few small lessons from that process, mostly aimed at my future self the next time I\u2019m tempted to skip the blockout stage.' },
+    ],
+    relatedProjects: ['character-prop-study'],
+  },
+  {
+    slug: 'texturing-for-mood',
+    title: 'Texturing for Mood, Not Just Accuracy',
+    category: 'Process',
+    date: 'November 2025',
+    readingTime: '6 min read',
+    excerpt: 'A short reflection on how a material study changed the way I think about roughness maps and storytelling.',
+    heroImage: ph('blog-3', 1200, 700),
+    content: [
+      { type: 'p', text: 'It\u2019s easy to treat texturing as a purely technical stage — get the maps physically plausible and move on. A recent material study changed how I think about that.' },
+      { type: 'p', text: 'Small, deliberately \u201cwrong\u201d roughness variation ended up doing more for the mood of a surface than a physically accurate pass did.' },
+    ],
+    relatedProjects: ['material-surface-study'],
+  },
+];
+
+const GRAD = {
+  title: 'Tibetan Buddhist Temple Environment',
+  subtitle: 'A concept environment inspired by Bhutanese architecture, Himalayan landscapes and Tibetan Buddhist visual culture.',
+  hero: ph('grad-hero', 1800, 1000),
+  role: 'Environment Artist / 3D Artist / Student',
+  tools: ['Maya', 'ZBrush', 'Substance 3D Painter', 'Unreal Engine', 'Photoshop', 'After Effects'],
+  sections: [
+    { id: 'overview', label: '01 Overview' },
+    { id: 'research', label: '02 Research' },
+    { id: 'references', label: '03 References' },
+    { id: 'concept', label: '04 Concept Development' },
+    { id: 'design', label: '05 Environment Design' },
+    { id: 'modeling', label: '06 Modeling' },
+    { id: 'sculpting', label: '07 Sculpting' },
+    { id: 'texturing', label: '08 Texturing' },
+    { id: 'lighting', label: '09 Lighting' },
+    { id: 'unreal', label: '10 Unreal Engine' },
+    { id: 'cinematic', label: '11 Cinematic' },
+    { id: 'renders', label: '12 Final Renders' },
+    { id: 'reflection', label: '13 Reflection' },
+  ],
+};
+
+/* =========================================================================
+   HELPERS
+========================================================================= */
+function el(html){ const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; }
+function qs(sel, root=document){ return root.querySelector(sel); }
+function qsa(sel, root=document){ return Array.from(root.querySelectorAll(sel)); }
+
+function aspectClass(a){
+  return { landscape:'aspect-[4/3]', portrait:'aspect-[3/4]', square:'aspect-square', cinematic:'aspect-[16/9]' }[a] || 'aspect-[4/3]';
+}
+
+function sectionHeading({eyebrow, title, subtitle, align='left'}){
+  return `
+  <div class="${align==='center' ? 'text-center mx-auto max-w-[640px]' : ''} reveal">
+    ${eyebrow ? `<p class="type-meta muted mb-3 tracking-wide uppercase">${eyebrow}</p>` : ''}
+    <h2 class="type-section">${title}</h2>
+    ${subtitle ? `<p class="type-body-lg muted mt-4 max-w-[560px] ${align==='center' ? 'mx-auto' : ''}">${subtitle}</p>` : ''}
+  </div>`;
+}
+
+function btn(label, href, variant='primary', extra=''){
+  const cls = variant === 'primary' ? 'btn-primary' : 'btn-outline';
+  return `<a href="${href}" class="${cls} ${extra}">${label}</a>`;
+}
+
+function projectCard(p){
+  return `
+  <a href="#/work/${p.slug}" class="card block overflow-hidden group reveal" aria-label="View project: ${p.title}">
+    <div class="img-frame ${aspectClass(p.aspect)} overflow-hidden">
+      <img src="${p.thumbnail}" alt="${p.title} — ${p.category} artwork" loading="lazy" class="w-full h-full object-cover" />
+    </div>
+    <div class="p-5">
+      <div class="flex items-center justify-between gap-3">
+        <h3 class="type-card-title">${p.title}</h3>
+        <span class="type-meta muted whitespace-nowrap">${p.year}</span>
+      </div>
+      <p class="type-meta muted mt-1">${p.category}</p>
+      <p class="type-body muted mt-3 leading-snug">${p.description}</p>
+      <p class="type-meta muted mt-4">${p.software.join(' · ')}</p>
+      <span class="link type-meta inline-block mt-4">View Project →</span>
+    </div>
+  </a>`;
+}
+
+function blogCard(a){
+  return `
+  <a href="#/blog/${a.slug}" class="card block overflow-hidden reveal" aria-label="Read article: ${a.title}">
+    <div class="img-frame aspect-[16/10] overflow-hidden">
+      <img src="${a.heroImage}" alt="${a.title}" loading="lazy" class="w-full h-full object-cover" />
+    </div>
+    <div class="p-5">
+      <p class="type-meta muted uppercase tracking-wide">${a.category}</p>
+      <h3 class="type-card-title mt-2">${a.title}</h3>
+      <p class="type-body muted mt-2">${a.excerpt}</p>
+      <p class="type-meta muted mt-4">${a.date} · ${a.readingTime}</p>
+    </div>
+  </a>`;
+}
+
+function galleryImg(src, alt, group){
+  return `<button class="img-frame overflow-hidden block w-full reveal" data-lightbox="${group}" data-src="${src}" data-alt="${alt}" aria-label="Open image: ${alt}">
+    <img src="${src}" alt="${alt}" loading="lazy" class="w-full h-full object-cover" />
+  </button>`;
+}
+
+/* =========================================================================
+   NAVIGATION + FOOTER
+========================================================================= */
+function renderNav(route){
+  const items = NAV_ITEMS.map(i => {
+    const isActive = (i.href === '#/' && route === '/') || (i.href !== '#/' && route.startsWith(i.href.slice(1)));
+    return `<a href="${i.href}" class="nav-link type-body ${isActive ? 'active' : ''}">${i.label}</a>`;
+  }).join('');
+
+  const mobileItems = NAV_ITEMS.map(i => `<a href="${i.href}" class="block py-3 type-body-lg border-b hairline mobile-link">${i.label}</a>`).join('');
+
+  qs('#site-nav').innerHTML = `
+    <nav class="max-w-content mx-auto px-6 md:px-10 h-[76px] flex items-center justify-between">
+      <a href="#/" class="type-body font-medium tracking-tight" style="letter-spacing:-.2px" aria-label="${SITE.name}, home">${SITE.name.toUpperCase()}</a>
+
+      <div class="hidden lg:flex items-center gap-8">
+        ${items}
+      </div>
+
+      <div class="hidden lg:flex items-center gap-4">
+        ${btn('View Showreel', '#/showreel', 'primary')}
+      </div>
+
+      <button id="hamburger" class="lg:hidden w-10 h-10 flex flex-col items-center justify-center gap-[5px]" aria-label="Open menu" aria-expanded="false">
+        <span class="block w-6 h-[1.5px] bg-charcoal"></span>
+        <span class="block w-6 h-[1.5px] bg-charcoal"></span>
+      </button>
+    </nav>
+    <div id="mobile-menu" class="mobile-menu max-h-0 opacity-0 lg:hidden bg-cream border-t hairline">
+      <div class="px-6 py-2">
+        ${mobileItems}
+        <div class="py-5">${btn('View Showreel', '#/showreel', 'primary', 'w-full justify-center')}</div>
+      </div>
+    </div>
+  `;
+
+  const hamburger = qs('#hamburger');
+  const menu = qs('#mobile-menu');
+  let open = false;
+  hamburger.addEventListener('click', () => {
+    open = !open;
+    hamburger.setAttribute('aria-expanded', String(open));
+    if (open){ menu.style.maxHeight = menu.scrollHeight + 'px'; menu.style.opacity = '1'; }
+    else { menu.style.maxHeight = '0'; menu.style.opacity = '0'; }
+  });
+  qsa('.mobile-link', menu).forEach(a => a.addEventListener('click', () => {
+    open = false; hamburger.setAttribute('aria-expanded','false');
+    menu.style.maxHeight = '0'; menu.style.opacity = '0';
+  }));
+}
+
+function renderFooter(){
+  qs('#site-footer').innerHTML = `
+    <div class="relative overflow-hidden border-t hairline mt-40">
+      <div class="absolute inset-0 atmos opacity-40 pointer-events-none"></div>
+      <div class="relative max-w-content mx-auto px-6 md:px-10 py-20 grid md:grid-cols-3 gap-12">
+        <div>
+          <p class="type-card-title">${SITE.name.toUpperCase()}</p>
+          <p class="type-body muted mt-2">${SITE.role}</p>
+          <a href="${SITE.resume}" class="link type-meta inline-block mt-6">Download Resume</a>
+        </div>
+        <div>
+          <p class="type-meta muted uppercase tracking-wide mb-4">Navigate</p>
+          <div class="flex flex-col gap-2">
+            ${NAV_ITEMS.map(i => `<a href="${i.href}" class="type-body muted hover:text-charcoal transition-colors">${i.label}</a>`).join('')}
+          </div>
+        </div>
+        <div>
+          <p class="type-meta muted uppercase tracking-wide mb-4">Connect</p>
+          <div class="flex flex-col gap-2 type-body muted">
+            <span>${SITE.email}</span>
+            <span>${SITE.linkedin}</span>
+            <span>${SITE.instagram}</span>
+            <span>${SITE.location}</span>
+          </div>
+        </div>
+      </div>
+      <div class="relative max-w-content mx-auto px-6 md:px-10 pb-10 flex items-center justify-between border-t hairline pt-6">
+        <p class="type-meta muted">© 2026 ${SITE.name}. All rights reserved.</p>
+        <a href="#/" class="type-meta muted hover:text-charcoal">Back to top ↑</a>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================================
+   LIGHTBOX
+========================================================================= */
+let lightboxItems = [];
+let lightboxIndex = 0;
+
+function openLightbox(items, index){
+  lightboxItems = items; lightboxIndex = index;
+  renderLightbox();
+  document.addEventListener('keydown', onLightboxKey);
+}
+function closeLightbox(){
+  qs('#lightbox-root').innerHTML = '';
+  document.removeEventListener('keydown', onLightboxKey);
+}
+function onLightboxKey(e){
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowRight') { lightboxIndex = (lightboxIndex + 1) % lightboxItems.length; renderLightbox(); }
+  if (e.key === 'ArrowLeft') { lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length; renderLightbox(); }
+}
+function renderLightbox(){
+  const item = lightboxItems[lightboxIndex];
+  qs('#lightbox-root').innerHTML = `
+    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+      <button id="lb-close" class="absolute top-6 right-6 text-offwhite type-body-lg" aria-label="Close">Close ✕</button>
+      <button id="lb-prev" class="absolute left-4 md:left-8 text-offwhite text-3xl px-3 py-2" aria-label="Previous image">‹</button>
+      <img src="${item.src}" alt="${item.alt}" class="max-h-[85vh] max-w-[88vw] object-contain rounded-img" />
+      <button id="lb-next" class="absolute right-4 md:right-8 text-offwhite text-3xl px-3 py-2" aria-label="Next image">›</button>
+    </div>`;
+  qs('#lb-close').addEventListener('click', closeLightbox);
+  qs('#lb-prev').addEventListener('click', () => { lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length; renderLightbox(); });
+  qs('#lb-next').addEventListener('click', () => { lightboxIndex = (lightboxIndex + 1) % lightboxItems.length; renderLightbox(); });
+  qs('.lightbox').addEventListener('click', (e) => { if (e.target.classList.contains('lightbox')) closeLightbox(); });
+}
+function wireLightboxTriggers(root=document){
+  const groups = {};
+  qsa('[data-lightbox]', root).forEach(b => {
+    const g = b.dataset.lightbox;
+    groups[g] = groups[g] || [];
+    groups[g].push({ src: b.dataset.src, alt: b.dataset.alt, el: b });
+  });
+  Object.values(groups).forEach(items => {
+    items.forEach((it, i) => it.el.addEventListener('click', () => openLightbox(items, i)));
+  });
+}
+
+/* =========================================================================
+   PAGE: HOME
+========================================================================= */
+function pageHome(){
+  const featured = PROJECTS.filter(p => p.featured);
+  return `
+  <section class="max-w-content mx-auto px-6 md:px-10 pt-16 md:pt-24 pb-24 grid lg:grid-cols-2 gap-14 items-center">
+    <div class="reveal">
+      <h1 class="type-hero">Animation, 3D &amp; Visual Storytelling</h1>
+      <p class="type-body-lg muted mt-6 max-w-[480px]">I'm Srushti More, an Animation and 3D student exploring visual storytelling through modeling, sculpting, texturing, animation, environments and cinematic design.</p>
+      <div class="flex flex-wrap gap-4 mt-9">
+        ${btn('View My Work', '#/work', 'primary')}
+        ${btn('Watch Showreel', '#/showreel', 'outline')}
+      </div>
+    </div>
+    <div class="relative reveal">
+      <div class="absolute -inset-10 atmos"></div>
+      <div class="img-frame relative aspect-[4/5] overflow-hidden">
+        <img src="${ph('hero-artwork', 1200, 1500)}" alt="Featured 3D environment render" class="w-full h-full object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-content mx-auto px-6 md:px-10 py-20 md:py-32">
+    ${sectionHeading({eyebrow:'Portfolio', title:'Selected Work', subtitle:'A collection of animation, 3D, visual development and environment projects.'})}
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-14">
+      ${featured.map(projectCard).join('')}
+    </div>
+    <div class="mt-12">${btn('View All Work', '#/work', 'outline')}</div>
+  </section>
+
+  <section class="max-w-content mx-auto px-6 md:px-10 py-20 md:py-28 border-t hairline">
+    <div class="grid md:grid-cols-2 gap-16">
+      <div class="reveal">
+        <p class="type-meta muted uppercase tracking-wide mb-3">Capabilities</p>
+        <h2 class="type-sub">What I Work With</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-10 reveal">
+        <div>
+          <p class="type-meta muted uppercase tracking-wide mb-4">Creative</p>
+          <ul class="space-y-2 type-body">
+            ${['Illustration','Concept Art','Visual Development','Storytelling','Environment Design','Cinematic Composition'].map(s=>`<li>${s}</li>`).join('')}
+          </ul>
+        </div>
+        <div>
+          <p class="type-meta muted uppercase tracking-wide mb-4">Technical</p>
+          <ul class="space-y-2 type-body">
+            ${['3D Modeling','Digital Sculpting','Retopology','UV Mapping','Texturing','Lighting','Rendering','Animation','Look Development'].map(s=>`<li>${s}</li>`).join('')}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-16 pt-10 border-t hairline reveal">
+      <p class="type-meta muted uppercase tracking-wide mb-6">Software</p>
+      <div class="flex flex-wrap gap-x-10 gap-y-4 type-body muted">
+        ${['Autodesk Maya','ZBrush','Substance 3D Painter','Unreal Engine','Adobe After Effects','Adobe Photoshop','Procreate'].map(s=>`<span>${s}</span>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-content mx-auto px-6 md:px-10 py-20 md:py-28 border-t hairline">
+    <div class="grid lg:grid-cols-2 gap-14 items-center">
+      <div class="img-frame overflow-hidden aspect-[16/10] order-2 lg:order-1 reveal">
+        <img src="${GRAD.hero}" alt="Bhutan temple environment concept render" class="w-full h-full object-cover" />
+      </div>
+      <div class="order-1 lg:order-2 reveal">
+        <p class="type-meta muted uppercase tracking-wide mb-3">Graduation Project</p>
+        <h2 class="type-sub">A Tibetan Buddhist temple environment, developing now</h2>
+        <p class="type-body-lg muted mt-5 max-w-[480px]">A concept environment inspired by Bhutanese architecture, Himalayan landscapes and Tibetan Buddhist visual culture — covering research, modeling, sculpting, texturing, lighting and Unreal Engine development.</p>
+        <div class="mt-8">${btn('Explore Graduation Project', '#/graduation', 'primary')}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-content mx-auto px-6 md:px-10 py-20 md:py-28 border-t hairline">
+    ${sectionHeading({title:'Showreel', subtitle:'A selection of my animation, 3D, environment and visual development work.'})}
+    <div class="img-frame relative aspect-video overflow-hidden mt-12 reveal group cursor-pointer" id="home-showreel-teaser">
+      <img src="${ph('showreel-poster', 1600, 900)}" alt="Showreel preview still" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 flex items-center justify-center bg-charcoal/10 group-hover:bg-charcoal/20 transition-colors">
+        <div class="w-20 h-20 rounded-full bg-offwhite/95 flex items-center justify-center shadow-sm">
+          <span class="ml-1 text-charcoal text-xl">▶</span>
+        </div>
+      </div>
+    </div>
+    <div class="mt-8">${btn('Watch Showreel', '#/showreel', 'primary')}</div>
+  </section>
+
+  <section class="max-w-content mx-auto px-6 md:px-10 py-20 md:py-28 border-t hairline">
+    ${sectionHeading({eyebrow:'Process', title:'How a project comes together'})}
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mt-14">
+      ${[['01','Explore','Research, references, visual development.'],['02','Build','Modeling, sculpting, UVs, texturing and environment construction.'],['03','Refine','Lighting, materials, animation and composition.'],['04','Present','Rendering, compositing and cinematic storytelling.']].map(([n,t,d])=>`
+        <div class="reveal">
+          <p class="process-num">${n}</p>
+          <p class="type-card-title mt-3">${t}</p>
+          <p class="type-body muted mt-2">${d}</p>
+        </div>`).join('')}
+    </div>
+  </section>
+
+  <section class="max-w-content mx-auto px-6 md:px-10 py-20 md:py-28 border-t hairline grid lg:grid-cols-2 gap-14 items-center">
+    <div class="img-frame overflow-hidden aspect-[4/3] reveal">
+      <img src="${ph('about-teaser', 1200, 900)}" alt="Portrait placeholder" class="w-full h-full object-cover" />
+    </div>
+    <div class="reveal">
+      <p class="type-meta muted uppercase tracking-wide mb-3">About</p>
+      <h2 class="type-sub">Srushti More</h2>
+      <p class="type-body-lg muted mt-5 max-w-[480px]">An Animation and 3D student focused on visual storytelling, 3D environments, animation and digital art — currently developing technical skill alongside a growing creative voice.</p>
+      <div class="mt-8">${btn('About Me', '#/about', 'outline')}</div>
+    </div>
+  </section>
+
+  <section class="max-w-content mx-auto px-6 md:px-10 py-20 md:py-28 border-t hairline">
+    ${sectionHeading({eyebrow:'Writing & Process', title:'From the Blog'})}
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-14">
+      ${BLOG_POSTS.slice(0,3).map(blogCard).join('')}
+    </div>
+  </section>
+
+  <section class="max-w-content mx-auto px-6 md:px-10 py-24 md:py-36 border-t hairline text-center">
+    <div class="reveal max-w-[560px] mx-auto">
+      <h2 class="type-section">Let's Work Together</h2>
+      <p class="type-body-lg muted mt-5">Interested in collaborating, discussing a project, or simply connecting? I'd love to hear from you.</p>
+      <div class="mt-9">${btn('Contact Me', '#/contact', 'primary')}</div>
+    </div>
+  </section>
+  `;
+}
+
+/* =========================================================================
+   PAGE: ABOUT
+========================================================================= */
+function pageAbout(){
+  return `
+  <section class="max-w-content mx-auto px-6 md:px-10 pt-16 md:pt-24 pb-16">
+    <p class="type-meta muted uppercase tracking-wide mb-4 reveal">About</p>
+    <h1 class="type-hero reveal">About Me</h1>
+    <p class="type-body-lg muted mt-6 max-w-[600px] reveal">Srushti More, an Animation and 3D student focused on visual storytelling, 3D environments, animation and digital art.</p>
+  </section>
+
+  <section class="max-w-content mx-auto px-6 md:px-10 py-16 border-t hairline grid lg:grid-cols-3 gap-14">
+    <div class="reveal">
+      <p class="type-meta muted uppercase tracking-wide mb-4">Who I Am</p>
+      <p class="type-body-lg">I'm a student of animation and 3D art, drawn to the space where technical craft meets visual storytelling. My work moves between illustration, environment art and 3D production as I build toward a career in animation or VFX.</p>
+    </div>
+    <div class="reveal">
+      <p class="type-meta muted uppercase tracking-wide mb-4">What I Do</p>
+      <p class="type-body-lg">I work across concept art, 3D modeling, digital sculpting, texturing, lighting and animation — developing environments and characters that carry a clear mood and narrative intention.</p>
+    </div>
+    <div class="reveal">
+      <p class="type-meta muted uppercase tracking-wide mb-4">How I Work</p>
+      <p class="type-body-lg">Every project starts with research and reference, moves through iteration in modeling and texturing, and ends with lighting, rendering and presentation — always with room to revise along the way.</p>
+    </div>
+  </section>
+
+  <section class="max-w-content mx-auto px-6 md:px-10 py-20 border-t hairline">
+    ${sectionHeading({eyebrow:'Background', title:'Education'})}
+    <div class="mt-12 divide-y hairline">
+      <div class="py-6 grid sm:grid-cols-[140px_1fr] gap-4 reveal">
+        <p class="type-meta muted">[Add years]</p>
+        <div>
+          <p class="type-card-title">[Add degree / program]</p>
+          <p class="type-body muted mt-1">[Add college / university name] · [Add specialization]</p>
+        </div>
+      </div>
+      <div class="py-6 grid sm:grid-cols-[140px_1fr] gap-4 reveal">
+        <p class="type-meta muted">[Add years]</p>
+        <div>
+          <p class="type-card-title">[Add prior education]</p>
+          <p class="type-body muted mt-1">[Add school name]</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-content mx-auto px-6 md:px-10 py-20 border-t hairline">
+    ${sectionHeading({title:'My Approach'})}
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mt-14">
+      ${[['01','Explore','Research, references, visual development.'],['02','Build','Modeling, sculpting, UVs, texturing and environment construction.'],['03','Refine','Lighting, materials, animation and composition.'],['04','Present','Rendering, compositing and cinematic storytelling.']].map(([n,t,d])=>`
+        <div class="reveal">
+          <p class="process-num">${n}</p>
+          <p class="type-card-title mt-3">${t}</p>
+          <p class="type-body muted mt-2">${d}</p>
+        </div>`).join('')}
+    </div>
+  </section>
+
+  <section class="max-w-content mx-auto px-6 md:px-10 py-20 border-t hairline grid md:grid-cols-2 gap-14">
+    <div class="reveal">
+      <p class="type-meta muted uppercase tracking-wide mb-4">Skills</p>
+      <div class="grid sm:grid-cols-2 gap-8">
+        <div>
+          <p class="type-meta muted uppercase tracking-wide mb-3">Creative</p>
+          <ul class="space-y-2 type-body">${['Illustration','Concept Art','Visual Development','Storytelling','Environment Design','Cinematic Composition'].map(s=>`<li>${s}</li>`).join('')}</ul>
+        </div>
+        <div>
+          <p class="type-meta muted uppercase tracking-wide mb-3">Technical</p>
+          <ul class="space-y-2 type-body">${['3D Modeling','Digital Sculpting','Retopology','UV Mapping','Texturing','Lighting','Rendering','Animation'].map(s=>`<li>${s}</li>`).join('')}</ul>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <p class="type-meta muted uppercase tracking-wide mb-4">Software</p>
+      <div class="grid grid-cols-2 gap-4">
+        ${['Autodesk Maya','ZBrush','Substance 3D Painter','Unreal Engine','Adobe After Effects','Adobe Photoshop','Procreate'].map(s=>`<div class="card px-4 py-4 type-body">${s}</div>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-content mx-auto px-6 md:px-10 py-20 border-t hairline text-center">
+    <div class="reveal">
+      ${btn('Download Resume', SITE.resume, 'outline')}
+      <span class="inline-block w-4"></span>
+      ${btn('Contact Me', '#/contact', 'primary')}
+    </div>
+  </section>
+  `;
+}
+
+/* =========================================================================
+   PAGE: WORK (listing + filters)
+========================================================================= */
+function pageWork(activeCategory='All'){
+  return `
+  <section class="max-w-content mx-auto px-6 md:px-10 pt-16 md:pt-24 pb-10">
+    <p class="type-meta muted uppercase tracking-wide mb-4 reveal">Portfolio</p>
+    <h1 class="type-hero reveal">Selected Work</h1>
+    <p class="type-body-lg muted mt-6 max-w-[600px] reveal">A collection of creative and technical projects across animation, 3D and visual development.</p>
+  </section>
+
+  <section class="max-w-content mx-auto px-6 md:px-10 pb-6">
+    <div id="work-filters" class="flex flex-wrap gap-3 border-y hairline py-6">
+      ${CATEGORIES.map(c => `<button class="filter-chip ${c===activeCategory?'active':''}" data-cat="${c}">${c}</button>`).join('')}
+    </div>
+  </section>
+
+  <section class="max-w-content mx-auto px-6 md:px-10 py-14">
+    <div id="work-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+  </section>
+  `;
+}
+
+function renderWorkGrid(category){
+  const list = category === 'All' ? PROJECTS : PROJECTS.filter(p => p.category === category);
+  const grid = qs('#work-grid');
+  grid.style.opacity = '0';
+  setTimeout(() => {
+    grid.innerHTML = list.length
+      ? list.map(projectCard).join('')
+      : `<p class="type-body muted">No projects in this category yet.</p>`;
+    grid.style.transition = 'opacity .3s ease';
+    grid.style.opacity = '1';
+    initReveal();
+  }, 150);
+}
+
+function wireWorkFilters(){
+  let current = 'All';
+  renderWorkGrid(current);
+  qsa('#work-filters .filter-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      current = chip.dataset.cat;
+      qsa('#work-filters .filter-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      history.replaceState(null, '', `#/work${current==='All' ? '' : '?cat=' + encodeURIComponent(current)}`);
+      renderWorkGrid(current);
+    });
+  });
+}
+
+/* =========================================================================
+   PAGE: PROJECT DETAIL
+========================================================================= */
+function pageProjectDetail(slug){
+  const idx = PROJECTS.findIndex(p => p.slug === slug);
+  if (idx === -1) return page404();
+  const p = PROJECTS[idx];
+  const prev = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
+  const next = PROJECTS[(idx + 1) % PROJECTS.length];
+
+  return `
+  <section class="max-w-content mx-auto px-6 md:px-10 pt-16 md:pt-20">
+    <a href="#/work" class="type-meta muted link reveal">← All Work</a>
+    <div class="mt-8 grid lg:grid-cols-[1fr_320px] gap-14">
+      <div class="reveal">
+        <p class="type-meta muted uppercase tracking-wide">${p.category}</p>
+        <h1 class="type-section mt-2">${p.title}</h1>
+        <p class="type-body-lg muted mt-5 max-w-[560px]">${p.description}</p>
+      </div>
+      <div class="reveal">
+        <dl class="space-y-4 type-body">
+          <div><dt class="type-meta muted uppercase tracking-wide">Role</dt><dd class="mt-1">${p.role}</dd></div>
+          <div><dt class="type-meta muted uppercase tracking-wide">Year</dt><dd class="mt-1">${p.year}</dd></div>
+          <div><dt class="type-meta muted uppercase tracking-wide">Software</dt><dd class="mt-1">${p.software.join(', ')}</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-content mx-auto px-6 md:px-10 py-14">
+    <div class="img-frame overflow-hidden reveal">
+      <img src="${p.thumbnail}" alt="${p.title} hero artwork" class="w-full h-full object-cover" />
+    </div>
+  </section>
+
+  <section class="max-w-content mx-auto px-6 md:px-10 py-16 border-t hairline grid lg:grid-cols-2 gap-14">
+    <div class="reveal">
+      <p class="type-meta muted uppercase tracking-wide mb-3">Overview</p>
+      <p class="type-body-lg muted">This project explored ${p.category.toLowerCase()} as a way to strengthen a specific part of my practice. It began with reference gathering and intention-setting, then moved through iterative development toward a finished piece.</p>
+    </div>
+    <div class="reveal">
+      <p class="type-meta muted uppercase tracking-wide mb-3">Objective</p>
+      <p class="type-body-lg muted">The goal was to build a piece that could stand on its own in a professional portfolio while pushing a specific technical or creative skill forward.</p>
+    </div>
+  </section>
+
+  <section class="max-w-content mx-auto px-6 md:px-10 py-16 border-t hairline">
+    <p class="type-meta muted uppercase tracking-wide mb-8">Process</p>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-8">
+      ${PROCESS_STEPS.slice(0,10).map(s => `
+        <div class="reveal">
+          <p class="process-num">${s.n}</p>
+          <p class="type-body mt-2">${s.title}</p>
+        </div>`).join('')}
+    </div>
+  </section>
+
+  <section class="max-w-content mx-auto px-6 md:px-10 py-16 border-t hairline">
+    <p class="type-meta muted uppercase tracking-wide mb-8">Final Result</p>
+    <div class="grid sm:grid-cols-2 gap-8">
+      ${p.gallery.map((g,i) => galleryImg(g, `${p.title} — final image ${i+1}`, 'project-gallery')).join('')}
+    </div>
+  </section>
+
+  <section class="max-w-content mx-auto px-6 md:px-10 py-16 border-t hairline flex items-center justify-between">
+    <a href="#/work/${prev.slug}" class="reveal">
+      <p class="type-meta muted">← Previous Project</p>
+      <p class="type-body mt-1">${prev.title}</p>
+    </a>
+    <a href="#/work/${next.slug}" class="text-right reveal">
+      <p class="type-meta muted">Next Project →</p>
+      <p class="type-body mt-1">${next.title}</p>
+    </a>
+  </section>
+  `;
+}
+
+/* =========================================================================
+   PAGE: GRADUATION PROJECT
+========================================================================= */
+function pageGraduation(){
+  const s = id => GRAD.sections.find(x=>x.id===id).label;
+  return `
+  <section class="relative">
+    <div class="img-frame overflow-hidden mx-6 md:mx-10 mt-16 md:mt-20 max-w-content lg:mx-auto aspect-[16/9] reveal">
+      <img src="${GRAD.hero}" alt="Tibetan Buddhist temple environment — cinematic hero render" class="w-full h-full object-cover" />
+    </div>
+  </section>
+
+  <section class="max-w-content mx-auto px-6 md:px-10 py-14">
+    <p class="type-meta muted uppercase tracking-wide reveal">Graduation Project</p>
+    <h1 class="type-hero mt-2 reveal">${GRAD.title}</h1>
+    <p class="type-body-lg muted mt-5 max-w-[620px] reveal">${GRAD.subtitle}</p>
+    <div class="grid sm:grid-cols-2 gap-6 mt-10 reveal">
+      <div><p class="type-meta muted uppercase tracking-wide">Role</p><p class="type-body mt-1">${GRAD.role}</p></div>
+      <div><p class="type-meta muted uppercase tracking-wide">Tools</p><p class="type-body mt-1">${GRAD.tools.join(', ')}</p></div>
+    </div>
+  </section>
+
+  <div class="max-w-content mx-auto px-6 md:px-10">
+    <div class="grid lg:grid-cols-[220px_1fr] gap-14">
+
+      <nav id="grad-subnav" class="hidden lg:block sticky top-24 self-start py-2">
+        <ul class="space-y-3">
+          ${GRAD.sections.map(sec => `<li><a href="#${sec.id}" data-grad-link="${sec.id}" class="type-meta muted grad-link block">${sec.label}</a></li>`).join('')}
+        </ul>
+      </nav>
+
+      <div class="min-w-0">
+
+        <section id="overview" class="py-14 border-t hairline scroll-mt-24 reveal">
+          <p class="type-meta muted uppercase tracking-wide mb-4">${s('overview')}</p>
+          <p class="type-body-lg muted max-w-[680px]">This project sets out to design and build a concept environment inspired by Bhutanese architecture, Himalayan landscapes and Tibetan Buddhist visual culture. The goal is to combine strong environment storytelling with a technically complete real-time pipeline — from research through to a final Unreal Engine cinematic.</p>
+        </section>
+
+        <section id="research" class="py-14 border-t hairline scroll-mt-24 reveal">
+          <p class="type-meta muted uppercase tracking-wide mb-4">${s('research')}</p>
+          <p class="type-body muted max-w-[680px] mb-8">Verified research on architecture, landscape and cultural context will be added here as it is gathered. Categories being researched include architecture, Bhutanese landscapes, temple structures, materials, ornamentation, color and cultural references.</p>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            ${['Architecture','Landscape','Materials','Ornamentation'].map((c,i)=>`
+              <div>
+                <div class="img-frame aspect-square overflow-hidden">
+                  <img src="${ph('research-'+i,600,600)}" alt="${c} reference placeholder" loading="lazy" class="w-full h-full object-cover" />
+                </div>
+                <p class="type-meta muted mt-2">${c}</p>
+              </div>`).join('')}
+          </div>
+        </section>
+
+        <section id="references" class="py-14 border-t hairline scroll-mt-24 reveal">
+          <p class="type-meta muted uppercase tracking-wide mb-4">${s('references')}</p>
+          <p class="type-body muted max-w-[680px] mb-8">A moodboard-style collection of visual, material and color references guiding the environment's design language.</p>
+          <div class="grid sm:grid-cols-3 gap-6">
+            ${[0,1,2].map(i=>`<div class="img-frame aspect-[4/5] overflow-hidden"><img src="${ph('moodboard-'+i,700,900)}" alt="Moodboard reference ${i+1}" loading="lazy" class="w-full h-full object-cover" /></div>`).join('')}
+          </div>
+        </section>
+
+        <section id="concept" class="py-14 border-t hairline scroll-mt-24 reveal">
+          <p class="type-meta muted uppercase tracking-wide mb-4">${s('concept')}</p>
+          <p class="type-body muted max-w-[680px] mb-8">Progression from early research through to a finalized concept direction.</p>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-2 type-body muted">
+            ${['Research','Thumbnail sketches','Concept exploration','Design development','Final concept'].map((step,i,arr)=>`
+              <span class="flex items-center gap-2">
+                <span class="whitespace-nowrap">${step}</span>
+                ${i<arr.length-1 ? '<span class="hidden sm:inline">→</span>' : ''}
+              </span>`).join('')}
+          </div>
+        </section>
+
+        <section id="design" class="py-14 border-t hairline scroll-mt-24 reveal">
+          <p class="type-meta muted uppercase tracking-wide mb-4">${s('design')}</p>
+          <p class="type-body muted max-w-[680px] mb-8">Layout, composition, architectural forms, landscape and camera planning for the environment.</p>
+          <div class="img-frame aspect-[16/9] overflow-hidden"><img src="${ph('env-design',1400,800)}" alt="Environment design layout diagram placeholder" loading="lazy" class="w-full h-full object-cover" /></div>
+        </section>
+
+        <section id="modeling" class="py-14 border-t hairline scroll-mt-24 reveal">
+          <p class="type-meta muted uppercase tracking-wide mb-4">${s('modeling')}</p>
+          <p class="type-body muted max-w-[680px] mb-8">Blockout through to final modeling — primary forms, secondary forms and wireframes.</p>
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div><div class="img-frame aspect-[4/3] overflow-hidden"><img src="${ph('model-block',800,600)}" alt="Blockout stage placeholder" loading="lazy" class="w-full h-full object-cover" /></div><p class="type-meta muted mt-2">Blockout</p></div>
+            <div><div class="img-frame aspect-[4/3] overflow-hidden"><img src="${ph('model-final',800,600)}" alt="Final model placeholder" loading="lazy" class="w-full h-full object-cover" /></div><p class="type-meta muted mt-2">Final Model</p></div>
+          </div>
+        </section>
+
+        <section id="sculpting" class="py-14 border-t hairline scroll-mt-24 reveal">
+          <p class="type-meta muted uppercase tracking-wide mb-4">${s('sculpting')}</p>
+          <p class="type-body muted max-w-[680px] mb-8">Digital sculpting passes for ornamentation and high-poly surface detail in ZBrush.</p>
+          <div class="img-frame aspect-[16/9] overflow-hidden"><img src="${ph('sculpt-detail',1400,800)}" alt="Sculpting detail placeholder" loading="lazy" class="w-full h-full object-cover" /></div>
+        </section>
+
+        <section id="texturing" class="py-14 border-t hairline scroll-mt-24 reveal">
+          <p class="type-meta muted uppercase tracking-wide mb-4">${s('texturing')}</p>
+          <p class="type-body muted max-w-[680px] mb-8">A material breakdown covering UVs and texture maps — base color, roughness, normal and height — built in Substance 3D Painter.</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            ${['Base Color','Roughness','Normal','Height'].map((m,i)=>`
+              <div><div class="img-frame aspect-square overflow-hidden"><img src="${ph('map-'+i,500,500)}" alt="${m} map placeholder" loading="lazy" class="w-full h-full object-cover" /></div><p class="type-meta muted mt-2">${m}</p></div>`).join('')}
+          </div>
+        </section>
+
+        <section id="lighting" class="py-14 border-t hairline scroll-mt-24 reveal">
+          <p class="type-meta muted uppercase tracking-wide mb-4">${s('lighting')}</p>
+          <p class="type-body muted max-w-[680px] mb-8">From clay render through to final atmospheric lighting, establishing mood and visual hierarchy.</p>
+          <div class="grid sm:grid-cols-3 gap-6">
+            ${['Clay Render','Day Lighting','Final Lighting'].map((m,i)=>`
+              <div><div class="img-frame aspect-[4/3] overflow-hidden"><img src="${ph('light-'+i,700,540)}" alt="${m} placeholder" loading="lazy" class="w-full h-full object-cover" /></div><p class="type-meta muted mt-2">${m}</p></div>`).join('')}
+          </div>
+        </section>
+
+        <section id="unreal" class="py-14 border-t hairline scroll-mt-24 reveal">
+          <p class="type-meta muted uppercase tracking-wide mb-4">${s('unreal')}</p>
+          <p class="type-body muted max-w-[680px] mb-8">Scene assembly inside Unreal Engine — lighting, materials, camera work and Sequencer setup for the final environment.</p>
+          <div class="img-frame aspect-[16/9] overflow-hidden"><img src="${ph('unreal-scene',1400,800)}" alt="Unreal Engine scene placeholder" loading="lazy" class="w-full h-full object-cover" /></div>
+        </section>
+
+        <section id="cinematic" class="py-14 border-t hairline scroll-mt-24 reveal">
+          <p class="type-meta muted uppercase tracking-wide mb-4">${s('cinematic')}</p>
+          <h3 class="type-sub mb-3">Environment Cinematic</h3>
+          <p class="type-body muted max-w-[680px] mb-8">A cinematic presentation of the final environment, focusing on atmosphere, architecture, composition and storytelling.</p>
+          ${videoPlayer(ph('cinematic-poster',1600,900), '/videos/graduation-cinematic.mp4')}
+        </section>
+
+        <section id="renders" class="py-14 border-t hairline scroll-mt-24 reveal">
+          <p class="type-meta muted uppercase tracking-wide mb-4">${s('renders')}</p>
+          <div class="img-frame aspect-[16/9] overflow-hidden mb-6">${lightboxTrigger(ph('render-hero',1600,900),'Final environment — hero render','grad-renders')}</div>
+          <div class="grid sm:grid-cols-2 gap-6">
+            ${[0,1,2,3].map(i=>galleryImg(ph('grad-render-'+i,900,700), `Final render detail ${i+1}`, 'grad-renders')).join('')}
+          </div>
+        </section>
+
+        <section id="reflection" class="py-14 border-t hairline scroll-mt-24 reveal">
+          <p class="type-meta muted uppercase tracking-wide mb-4">${s('reflection')} — What I Learned</p>
+          <p class="type-body-lg muted max-w-[680px]">This section will hold ongoing reflection on the technical and artistic lessons from this project — challenges encountered, problems solved, and what I'd approach differently next time. As the project develops further, this space will be updated with genuine, specific takeaways rather than general statements.</p>
+          <div class="flex flex-wrap gap-4 mt-9">
+            ${btn('View More Work', '#/work', 'primary')}
+            ${btn('Watch Showreel', '#/showreel', 'outline')}
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+  `;
+}
+
+function lightboxTrigger(src, alt, group){
+  return `<button class="w-full h-full block" data-lightbox="${group}" data-src="${src}" data-alt="${alt}" aria-label="Open image: ${alt}"><img src="${src}" alt="${alt}" loading="lazy" class="w-full h-full object-cover" /></button>`;
+}
+
+function wireGradSubnav(){
+  const links = qsa('.grad-link');
+  if (!links.length) return;
+  const sections = GRAD.sections.map(s => qs('#'+s.id)).filter(Boolean);
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting){
+        links.forEach(l => l.classList.remove('text-charcoal','font-medium'));
+        const active = qs(`.grad-link[data-grad-link="${e.target.id}"]`);
+        if (active) active.classList.add('text-charcoal','font-medium');
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+  sections.forEach(s => obs.observe(s));
+}
+
+/* =========================================================================
+   PAGE: SHOWREEL
+========================================================================= */
+function videoPlayer(poster, src){
+  return `
+  <div class="img-frame overflow-hidden">
+    <video controls muted playsinline poster="${poster}" class="w-full aspect-video bg-charcoal">
+      <source src="${src}" type="video/mp4" />
+      Your browser does not support embedded video.
+    </video>
+  </div>`;
+}
+
+function pageShowreel(){
+  return `
+  <section class="max-w-content mx-auto px-6 md:px-10 pt-16 md:pt-24 pb-10 text-center">
+    <p class="type-meta muted uppercase tracking-wide mb-4 reveal">Reel</p>
+    <h1 class="type-hero reveal">Showreel</h1>
+    <p class="type-body-lg muted mt-5 max-w-[560px] mx-auto reveal">Animation, 3D, environments, visual development and experiments.</p>
+  </section>
+
+  <section class="max-w-content mx-auto px-6 md:px-10 pb-20 reveal">
+    ${videoPlayer(ph('showreel-hero-poster', 1600, 900), '/videos/showreel.mp4')}
+  </section>
+
+  <section class="max-w-content mx-auto px-6 md:px-10 py-16 border-t hairline">
+    ${sectionHeading({title:'Selected Work'})}
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+      ${PROJECTS.slice(0,6).map((p,i) => `
+        <div class="card overflow-hidden reveal">
+          <div class="img-frame ${aspectClass(p.aspect)} overflow-hidden relative group cursor-pointer">
+            <img src="${p.thumbnail}" alt="${p.title} video thumbnail" loading="lazy" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 flex items-center justify-center bg-charcoal/10 group-hover:bg-charcoal/20 transition-colors">
+              <div class="w-14 h-14 rounded-full bg-offwhite/95 flex items-center justify-center"><span class="ml-1 text-charcoal">▶</span></div>
+            </div>
+          </div>
+          <div class="p-5">
+            <h3 class="type-card-title">${p.title}</h3>
+            <p class="type-meta muted mt-1">${p.category} · 0:${20+i*5}s</p>
+            <p class="type-body muted mt-3">${p.description}</p>
+          </div>
+        </div>`).join('')}
+    </div>
+  </section>
+  `;
+}
+
+/* =========================================================================
+   PAGE: BLOG
+========================================================================= */
+function pageBlog(){
+  return `
+  <section class="max-w-content mx-auto px-6 md:px-10 pt-16 md:pt-24 pb-10">
+    <p class="type-meta muted uppercase tracking-wide mb-4 reveal">Journal</p>
+    <h1 class="type-hero reveal">Writing &amp; Process</h1>
+    <p class="type-body-lg muted mt-6 max-w-[600px] reveal">Notes on making, learning, experimenting and developing ideas through animation and 3D.</p>
+  </section>
+  <section class="max-w-content mx-auto px-6 md:px-10 py-14 border-t hairline">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      ${BLOG_POSTS.map(blogCard).join('')}
+    </div>
+  </section>
+  `;
+}
+
+function pageBlogArticle(slug){
+  const idx = BLOG_POSTS.findIndex(a => a.slug === slug);
+  if (idx === -1) return page404();
+  const a = BLOG_POSTS[idx];
+  const prev = BLOG_POSTS[(idx - 1 + BLOG_POSTS.length) % BLOG_POSTS.length];
+  const next = BLOG_POSTS[(idx + 1) % BLOG_POSTS.length];
+  const related = PROJECTS.filter(p => a.relatedProjects.includes(p.slug));
+
+  const body = a.content.map(block => {
+    if (block.type === 'p') return `<p class="type-body-lg muted mb-6">${block.text}</p>`;
+    if (block.type === 'quote') return `<blockquote class="border-l-2 hairline pl-6 type-sub my-10" style="font-size:28px">${block.text}</blockquote>`;
+    return '';
+  }).join('');
+
+  return `
+  <section class="max-w-content mx-auto px-6 md:px-10 pt-16 md:pt-20">
+    <a href="#/blog" class="type-meta muted link reveal">← Writing &amp; Process</a>
+    <div class="max-w-reading mx-auto mt-8 reveal">
+      <p class="type-meta muted uppercase tracking-wide">${a.category}</p>
+      <h1 class="type-section mt-3">${a.title}</h1>
+      <p class="type-meta muted mt-4">${a.date} · ${a.readingTime}</p>
+    </div>
+  </section>
+
+  <section class="max-w-content mx-auto px-6 md:px-10 py-12 reveal">
+    <div class="img-frame overflow-hidden max-w-content mx-auto aspect-[16/9]">
+      <img src="${a.heroImage}" alt="${a.title}" class="w-full h-full object-cover" />
+    </div>
+  </section>
+
+  <section class="max-w-reading mx-auto px-6 md:px-0 py-6 reveal">
+    ${body}
+  </section>
+
+  ${related.length ? `
+  <section class="max-w-content mx-auto px-6 md:px-10 py-14 border-t hairline">
+    <p class="type-meta muted uppercase tracking-wide mb-8">Related Project${related.length>1?'s':''}</p>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      ${related.map(projectCard).join('')}
+    </div>
+  </section>` : ''}
+
+  <section class="max-w-content mx-auto px-6 md:px-10 py-14 border-t hairline flex items-center justify-between">
+    <a href="#/blog/${prev.slug}" class="reveal"><p class="type-meta muted">← Previous</p><p class="type-body mt-1">${prev.title}</p></a>
+    <a href="#/blog/${next.slug}" class="text-right reveal"><p class="type-meta muted">Next →</p><p class="type-body mt-1">${next.title}</p></a>
+  </section>
+  `;
+}
+
+/* =========================================================================
+   PAGE: CONTACT
+========================================================================= */
+function pageContact(){
+  return `
+  <section class="max-w-content mx-auto px-6 md:px-10 pt-16 md:pt-24 pb-10">
+    <p class="type-meta muted uppercase tracking-wide mb-4 reveal">Contact</p>
+    <h1 class="type-hero reveal">Let's Work Together</h1>
+    <p class="type-body-lg muted mt-6 max-w-[560px] reveal">Interested in collaborating, discussing a project, or simply connecting? I'd love to hear from you.</p>
+  </section>
+
+  <section class="max-w-content mx-auto px-6 md:px-10 py-14 border-t hairline grid lg:grid-cols-[1fr_420px] gap-16">
+    <div class="reveal">
+      <dl class="space-y-6">
+        <div><dt class="type-meta muted uppercase tracking-wide">Email</dt><dd class="type-body-lg mt-1">${SITE.email}</dd></div>
+        <div><dt class="type-meta muted uppercase tracking-wide">LinkedIn</dt><dd class="type-body-lg mt-1">${SITE.linkedin}</dd></div>
+        <div><dt class="type-meta muted uppercase tracking-wide">Portfolio / Social</dt><dd class="type-body-lg mt-1">${SITE.instagram}</dd></div>
+        <div><dt class="type-meta muted uppercase tracking-wide">Location</dt><dd class="type-body-lg mt-1">${SITE.location}</dd></div>
+        <div><dt class="type-meta muted uppercase tracking-wide">Resume</dt><dd class="mt-2">${btn('Download Resume', SITE.resume, 'outline')}</dd></div>
+      </dl>
+    </div>
+
+    <form id="contact-form" class="reveal" novalidate>
+      <div class="mb-5">
+        <label for="cf-name" class="type-meta muted block mb-2">Name</label>
+        <input id="cf-name" name="name" type="text" required class="w-full bg-cream border hairline rounded-btn px-4 py-3 type-body" />
+        <p class="cf-error type-meta text-red-700 mt-1 hidden">Please enter your name.</p>
+      </div>
+      <div class="mb-5">
+        <label for="cf-email" class="type-meta muted block mb-2">Email</label>
+        <input id="cf-email" name="email" type="email" required class="w-full bg-cream border hairline rounded-btn px-4 py-3 type-body" />
+        <p class="cf-error type-meta text-red-700 mt-1 hidden">Please enter a valid email.</p>
+      </div>
+      <div class="mb-5">
+        <label for="cf-subject" class="type-meta muted block mb-2">Subject</label>
+        <input id="cf-subject" name="subject" type="text" required class="w-full bg-cream border hairline rounded-btn px-4 py-3 type-body" />
+        <p class="cf-error type-meta text-red-700 mt-1 hidden">Please enter a subject.</p>
+      </div>
+      <div class="mb-6">
+        <label for="cf-message" class="type-meta muted block mb-2">Message</label>
+        <textarea id="cf-message" name="message" rows="5" required class="w-full bg-cream border hairline rounded-btn px-4 py-3 type-body"></textarea>
+        <p class="cf-error type-meta text-red-700 mt-1 hidden">Please enter a message.</p>
+      </div>
+      <button type="submit" class="btn-primary w-full justify-center">Send Message</button>
+      <p id="cf-success" class="type-body muted mt-4 hidden">Thanks — your message has been noted. (This form isn't connected to an email service yet — hook it up to Formspree, Resend, or your own backend to receive messages.)</p>
+    </form>
+  </section>
+  `;
+}
+
+function wireContactForm(){
+  const form = qs('#contact-form');
+  if (!form) return;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let valid = true;
+    ['name','email','subject','message'].forEach(field => {
+      const input = qs(`#cf-${field}`, form);
+      const error = input.parentElement.querySelector('.cf-error');
+      let ok = input.value.trim().length > 0;
+      if (field === 'email' && ok) ok = /^\S+@\S+\.\S+$/.test(input.value.trim());
+      if (!ok){ valid = false; error.classList.remove('hidden'); input.classList.add('border-red-700'); }
+      else { error.classList.add('hidden'); input.classList.remove('border-red-700'); }
+    });
+    if (valid){
+      qs('#cf-success').classList.remove('hidden');
+      form.reset();
+    }
+  });
+}
+
+/* =========================================================================
+   404
+========================================================================= */
+function page404(){
+  return `
+  <section class="max-w-content mx-auto px-6 md:px-10 py-32 text-center">
+    <h1 class="type-section">Page not found</h1>
+    <p class="type-body-lg muted mt-4">The page you're looking for doesn't exist.</p>
+    <div class="mt-8">${btn('Back to Home', '#/', 'primary')}</div>
+  </section>`;
+}
+
+/* =========================================================================
+   SCROLL REVEAL
+========================================================================= */
+let revealObserver;
+function initReveal(){
+  if (revealObserver) revealObserver.disconnect();
+  revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){ entry.target.classList.add('in'); revealObserver.unobserve(entry.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  qsa('.reveal').forEach(elm => revealObserver.observe(elm));
+}
+
+/* =========================================================================
+   ROUTER
+========================================================================= */
+function parseHash(){
+  const hash = location.hash.replace(/^#/, '') || '/';
+  const [path, query] = hash.split('?');
+  const params = new URLSearchParams(query || '');
+  return { path, params };
+}
+
+function render(){
+  const { path, params } = parseHash();
+  const app = qs('#app');
+  let html = '';
+  let afterRender = null;
+
+  if (path === '/' ) html = pageHome();
+  else if (path === '/about') html = pageAbout();
+  else if (path === '/work'){
+    const cat = params.get('cat') || 'All';
+    html = pageWork(cat);
+    afterRender = wireWorkFilters;
+  }
+  else if (path.startsWith('/work/')){
+    html = pageProjectDetail(path.replace('/work/',''));
+  }
+  else if (path === '/graduation'){
+    html = pageGraduation();
+    afterRender = wireGradSubnav;
+  }
+  else if (path === '/showreel') html = pageShowreel();
+  else if (path === '/blog') html = pageBlog();
+  else if (path.startsWith('/blog/')) html = pageBlogArticle(path.replace('/blog/',''));
+  else if (path === '/contact'){ html = pageContact(); afterRender = wireContactForm; }
+  else html = page404();
+
+  app.innerHTML = html;
+  renderNav(path);
+  window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+
+  wireLightboxTriggers(app);
+  initReveal();
+  if (afterRender) afterRender();
+
+  // showreel teaser on home scrolls to /showreel page video
+  const teaser = qs('#home-showreel-teaser');
+  if (teaser) teaser.addEventListener('click', () => { location.hash = '#/showreel'; });
+}
+
+window.addEventListener('hashchange', render);
+window.addEventListener('DOMContentLoaded', () => {
+  renderFooter();
+  render();
+});
+</script>
+</body>
+</html>
